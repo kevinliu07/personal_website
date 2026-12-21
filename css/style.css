@@ -1,0 +1,550 @@
+/* Kevin Liu — personal site */
+
+:root {
+  --bg: #faf9f6;
+  --ink: #1a1a1a;
+  --soft: #a3a3a3;
+  --line: #e5e3dd;
+  --tile: #efede8;
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --col: 620px;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #161615;
+  --ink: #ebeae6;
+  --soft: #85847f;
+  --line: #2d2c29;
+  --tile: #242422;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.65 var(--sans);
+}
+
+a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ink) 35%, transparent);
+  text-underline-offset: 2px;
+  transition: text-decoration-color 0.2s ease;
+}
+
+a:hover {
+  text-decoration-color: var(--ink);
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- page frame ---------- */
+.page {
+  display: flex;
+  gap: 2.5rem;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 5.5rem 1.5rem 4rem;
+  animation: fade 0.7s ease both;
+}
+
+.nav {
+  flex: 0 0 110px;
+  padding-right: 1.5rem;
+  border-right: 1px solid var(--line);
+}
+
+.nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: right;
+}
+
+.nav a {
+  font: italic 1.05rem/1.3 var(--serif);
+  color: var(--soft);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.nav a:hover,
+.nav a[aria-current="page"] {
+  color: var(--ink);
+}
+
+/* light / dark switch, tucked under the menu */
+.theme {
+  display: block;
+  margin: 1.4rem 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--soft);
+  cursor: pointer;
+  line-height: 0;
+  transition: color 0.2s ease, transform 0.4s ease;
+}
+
+.theme:hover {
+  color: var(--ink);
+  transform: rotate(-20deg);
+}
+
+.theme svg {
+  width: 16px;
+  height: 16px;
+}
+
+.theme .moon,
+:root[data-theme="dark"] .theme .sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme .moon {
+  display: block;
+}
+
+main {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: var(--col);
+  animation: rise 0.7s ease both;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.mark {
+  height: 1.6em;
+  width: auto;
+  margin-right: 0.5em;
+  border-radius: 5px;
+  vertical-align: middle;
+}
+
+/* the KL mark is black; flip it to white in dark mode */
+:root[data-theme="dark"] .mark {
+  filter: invert(1);
+}
+
+/* ---------- prose ---------- */
+.prose p {
+  margin: 0 0 1.1rem;
+  text-align: justify;
+  hyphens: manual;
+}
+
+figure {
+  margin: 1.75rem 0;
+}
+
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  background: var(--tile); /* soft placeholder while the photo loads */
+}
+
+/* take the glare off photos in dark mode */
+:root[data-theme="dark"] figure img,
+:root[data-theme="dark"] .photos img {
+  filter: brightness(0.9);
+}
+
+figcaption {
+  margin-top: 0.4rem;
+  color: var(--soft);
+  font-size: 0.85rem;
+  text-wrap: pretty;
+}
+
+figure.small {
+  max-width: 240px;
+}
+
+/* tall photos side by side */
+.trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.75rem 0;
+}
+
+.trio figure {
+  margin: 0;
+}
+
+.trio img {
+  height: auto;
+  aspect-ratio: 3 / 4.6;
+  object-fit: cover;
+}
+
+.trio.natural img {
+  aspect-ratio: auto;
+}
+
+.trio.duo {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+hr {
+  margin: 2rem 0 1.25rem;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.links a {
+  font-size: 0.9rem;
+  margin-right: 1.4rem;
+}
+
+/* ---------- lists (experiences / projects / awards) ---------- */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.list > li {
+  margin: 0 0 0.75rem;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sub {
+  margin: 0.15rem 0 0;
+  color: var(--soft);
+  font-size: 0.92rem;
+  text-wrap: pretty;
+}
+
+/* in-site links get a → that nudges on hover */
+a.go {
+  text-decoration: none;
+}
+
+a.go::after {
+  content: "\2192";
+  display: inline-block;
+  margin-left: 0.4em;
+  color: var(--soft);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+a.go:hover {
+  text-decoration: underline;
+}
+
+a.go:hover::after {
+  color: var(--ink);
+  transform: translateX(3px);
+}
+
+/* off-site links get a ↗ */
+a.out {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.out::after,
+.ext a::after {
+  content: "\2197";
+  display: inline-block;
+  margin-left: 0.2em;
+  font-size: 0.7em;
+  color: var(--soft);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+a.out:hover {
+  text-decoration: underline;
+}
+
+a.out:hover::after,
+.ext a:hover::after {
+  color: var(--ink);
+  transform: translate(2px, -2px);
+}
+
+.ext {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.1rem 1rem;
+  margin: 0;
+}
+
+.ext a {
+  color: var(--soft);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.ext a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+/* experience rows: company + dates / role + place */
+.job {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0.15rem 1rem;
+  width: 100%;
+  line-height: 1.3;
+}
+
+.job .when,
+.job .where {
+  text-align: right;
+  white-space: nowrap;
+  color: var(--soft);
+  font-size: 0.9rem;
+}
+
+.job .role {
+  color: var(--soft);
+  font-size: 0.92rem;
+}
+
+.job h1 {
+  margin: 0;
+}
+
+.logo {
+  height: 1.4em;
+  width: auto;
+  margin-right: 0.5em;
+  border-radius: 3px;
+  vertical-align: middle;
+}
+
+/* companies without a logo get a small lettermark so names still line up */
+.logo.letter {
+  display: inline-grid;
+  place-items: center;
+  width: 1.4em;
+  background: var(--tile);
+  color: var(--ink);
+  font: italic 0.95em/1 var(--serif);
+}
+
+/* dark logos (like the CSSU one) need a light backing in dark mode */
+:root[data-theme="dark"] img.logo {
+  background: #fff;
+  padding: 1px;
+}
+
+.detail-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.detail-head h1 {
+  margin: 0;
+}
+
+/* back / next row at the bottom of detail pages */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.pager a {
+  color: var(--soft);
+  font: italic 1rem/1.3 var(--serif);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.pager a:hover {
+  color: var(--ink);
+}
+
+.pager-back::before,
+.pager-next::after {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.pager-back::before {
+  content: "\2190";
+  margin-right: 0.4em;
+}
+
+.pager-next {
+  margin-left: auto;
+}
+
+.pager-next::after {
+  content: "\2192";
+  margin-left: 0.4em;
+}
+
+.pager-back:hover::before {
+  transform: translateX(-3px);
+}
+
+.pager-next:hover::after {
+  transform: translateX(3px);
+}
+
+/* ---------- photography (masonry) ---------- */
+.photos {
+  column-width: 220px;
+  column-gap: 8px;
+  margin-top: 1.25rem;
+}
+
+.photos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 8px;
+  break-inside: avoid;
+  background: var(--tile);
+}
+
+/* ---------- next-page chevron ---------- */
+.next {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  z-index: 10;
+  line-height: 0;
+  color: var(--soft);
+  transform: translateX(-50%);
+  animation: bob 1.8s ease-in-out infinite;
+  transition: color 0.2s ease, opacity 0.3s ease;
+}
+
+.next:hover {
+  color: var(--ink);
+}
+
+.next.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- motion ---------- */
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(5px); }
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+/* colours swap instantly when the theme changes */
+.no-trans *,
+.no-trans *::before,
+.no-trans *::after {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page, main, .next { animation: none; }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 640px) {
+  .page {
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 2.5rem 1.25rem 3rem;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex: none;
+    padding: 0 0 1rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    text-align: left;
+  }
+
+  .theme {
+    margin: 0 0 0 auto;
+  }
+
+  main {
+    max-width: none;
+  }
+
+  .prose p {
+    text-align: left;
+  }
+
+  .row {
+    flex-wrap: wrap;
+  }
+
+  .ext {
+    justify-content: flex-start;
+  }
+
+  .trio {
+    grid-template-columns: 1fr;
+  }
+
+  .trio img {
+    aspect-ratio: auto;
+  }
+}
